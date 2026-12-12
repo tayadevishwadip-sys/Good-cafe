@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गुड रेस्टॉरंट — शाही खाद्यमेनू</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&family=Rozha+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wine-deep: #24040c;
+            --wine-dark: #3b0814;
+            --wine-main: #580c1f;
+            --wine-rich: #721129;
+            --gold-bright: #f5df9c;
+            --gold-primary: #d4af37;
+            --gold-warm: #c59b27;
+            --gold-dark: #8c6218;
+            --cream-paper: #fdf8ee;
+            --cream-card: #fffdf9;
+            --cream-edge: #e9dcc3;
+            --text-dark: #2a150e;
+            --text-muted: #5d4337;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background: radial-gradient(ellipse at 50% 15%, #32131b 0%, #17080c 55%, #0c0406 100%);
+            color: var(--cream-paper);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: hidden;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Top Header */
+        .experience-header {
+            text-align: center;
+            width: 100%;
+            padding: 20px 16px 6px;
+            z-index: 10;
+        }
+
+        .brand-heading {
+            font-family: 'Rozha One', 'Tiro Devanagari Marathi', serif;
+            font-size: clamp(1.95rem, 6vw, 2.85rem);
+            font-weight: 400;
+            line-height: 1.3;
+            letter-spacing: 0;
+            background: linear-gradient(180deg, #fff2c2 0%, #d8b24c 55%, #9e711c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.55));
+        }
+
+        .brand-subheading {
+            margin-top: 2px;
+            color: #ead8b1;
+            font-family: 'Tiro Devanagari Marathi', serif;
+            font-size: 0.92rem;
+            letter-spacing: 0;
+        }
+
+        .experience-rule {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 7px;
+            color: var(--gold-primary);
+            font-size: 0.72rem;
+        }
+
+        .experience-rule i {
+            display: block;
+            width: 44px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary));
+        }
+
+        .experience-rule i:last-child {
+            transform: scaleX(-1);
+        }
+
+        /* Flipbook Stage */
+        .stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px 16px;
+            perspective: 2200px;
+        }
+
+        .book-wrapper {
+            position: relative;
+            width: min(92vw, 440px);
+            height: min(68vh, 615px);
+            min-height: 500px;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .book {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            box-shadow: 0 32px 72px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 175, 55, 0.22), 0 0 45px rgba(212, 175, 55, 0.12);
+            border-radius: 6px 16px 16px 6px;
+        }
+
+        /* Individual Sheet */
+        .sheet {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
+            cursor: pointer;
+            border-radius: 6px 16px 16px 6px;
+            user-select: none;
+        }
+
+        .sheet.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        .face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 6px 16px 16px 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .face.back {
+            transform: rotateY(180deg);
+            border-radius: 16px 6px 6px 16px;
+            background: linear-gradient(to left, #e6d6b8 0%, var(--cream-paper) 14%);
+            box-shadow: inset -12px 0 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Spine shadow effect */
+        .face.front::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.05) 60%, transparent);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Premium Luxurious Royal Wine & Gold Cover */
+        .cover-front {
+            background:
+                radial-gradient(ellipse at 50% 35%, rgba(145, 22, 52, 0.58) 0%, transparent 60%),
+                radial-gradient(circle at 85% 85%, rgba(36, 4, 12, 0.85) 0%, transparent 55%),
+                repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.06) 0px, rgba(0, 0, 0, 0.06) 1px, transparent 1px, transparent 5px),
+                linear-gradient(155deg, var(--wine-rich) 0%, var(--wine-main) 45%, var(--wine-deep) 100%);
+            border: 2px solid var(--gold-dark);
+            padding: 18px;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.72);
+        }
+
+        .cover-border-inner {
+            width: 100%;
+            height: 100%;
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 4px 10px 10px 4px;
+            padding: 20px 16px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .cover-border-inner::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(245, 223, 156, 0.28);
+            border-radius: 2px 8px 8px 2px;
+            pointer-events: none;
+        }
+
+        .cover-topline {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            z-index: 1;
+        }
+
+        .cover-smallcaps {
+            color: var(--gold-bright);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0;
+        }
+
+        .cover-crest {
+            width: 62px;
+            height: 62px;
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-bright);
+            font-family: 'Rozha One', serif;
+            font-size: 1.55rem;
+            letter-spacing: 0;
+            box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.1), 0 0 24px rgba(212, 175, 55, 0.25);
+            background: radial-gradient(circle, rgba(88, 12, 31, 0.85), rgba(36, 4, 12, 0.95));
+        }
+
+        .cover-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            margin: auto 0;
+            z-index: 1;
+        }
+
+        .cover-flourish {
+            color: var(--gold-primary);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            opacity: 0.92;
+        }
+
+        /* Golden Embossed Restaurant Title — Crisp Devanagari Conjuncts */
+        .cover-title {
+            font-family: 'Rozha One', 'Tiro Devanagari Marathi', serif;
+            font-size: clamp(2.25rem, 8.5vw, 3.35rem);
+            line-height: 1.32;
+            font-weight: 400;
+            letter-spacing: 0;
+            background: linear-gradient(180deg, #fff6cf 0%, #e6c35c 48%, #a6781e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
+            padding: 2px 6px;
+        }
+
+        .cover-subtitle {
+            margin-top: 12px;
+            padding: 7px 14px;
+            width: 90%;
+            font-family: 'Tiro Devanagari Marathi', serif;
+            font-size: 1.04rem;
+            letter-spacing: 0;
+            color: var(--gold-bright);
+            border-top: 1px solid rgba(212, 175, 55, 0.6);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.6);
+        }
+
+        .cover-motto {
+            margin-top: 14px;
+            color: rgba(253, 248, 238, 0.9);
+            font-family: 'Tiro Devanagari Marathi', serif;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            letter-spacing: 0;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .cover-bottom {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            z-index: 1;
+        }
+
+        .cover-detail-line {
+            color: rgba(246, 231, 195, 0.88);
+            font-size: 0.72rem;
+            line-height: 1.45;
+            letter-spacing: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        .cover-detail-line span {
+            color: var(--gold-primary);
+            font-size: 0.84rem;
+        }
+
+        .cover-hint {
+            margin-top: 8px;
+            padding-top: 8px;
+            width: 82%;
+            justify-content: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.32);
+            font-size: 0.74rem;
+            letter-spacing: 0;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: pulseHint 2.2s infinite ease-in-out;
+        }
+
+        @keyframes pulseHint {
+            0%, 100% { opacity: 0.65; transform: translateX(0); }
+            50% { opacity: 1; transform: translateX(4px); }
+        }
+
+        /* Interior Menu Pages */
+        .page-front {
+            background: linear-gradient(90deg, var(--cream-edge) 0%, var(--cream-paper) 9%, var(--cream-paper) 94%, var(--cream-edge) 100%);
+            color: var(--text-dark);
+            padding: 18px 18px 14px 24px;
+            border-right: 1px solid #d5c4a1;
+            justify-content: space-between;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid var(--gold-dark);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .category-badge {
+            font-family: 'Tiro Devanagari Marathi', serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--wine-main);
+            letter-spacing: 0;
+        }
+
+        .page-num {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .items-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Menu Item Row */
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--cream-card);
+            border: 1px solid rgba(140, 98, 24, 0.24);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 5px 16px rgba(42, 21, 14, 0.06);
+        }
+
+        .item-photo-wrap {
+            width: 96px;
+            height: 96px;
+            min-width: 96px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1.5px solid var(--gold-primary);
+            background: #e5d8c0;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(42, 21, 14, 0.12);
+        }
+
+        .item-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
+
+        .item-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .item-name {
+            font-family: 'Tiro Devanagari Marathi', serif;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--wine-dark);
+            line-height: 1.35;
+            letter-spacing: 0;
+        }
+
+        .diet-dot {
+            width: 14px;
+            height: 14px;
+            min-width: 14px;
+            border: 1.5px solid #1b7a37;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+            margin-top: 3px;
+        }
+
+        .diet-dot::after {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #1b7a37;
+        }
+
+        .diet-dot.non-veg {
+            border-color: #a61c1c;
+        }
+
+        .diet-dot.non-veg::after {
+            background: #a61c1c;
+        }
+
+        .item-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            letter-spacing: 0;
+            margin-bottom: 8px;
+        }
+
+        .item-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed rgba(140, 98, 24, 0.3);
+            padding-top: 5px;
+        }
+
+        .item-tag {
+            font-size: 0.72rem;
+            color: var(--gold-dark);
+            font-weight: 600;
+            letter-spacing: 0;
+        }
+
+        .item-price {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--wine-main);
+            background: rgba(212, 175, 55, 0.22);
+            padding: 2px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(140, 98, 24, 0.35);
+        }
+
+        .page-footer {
+            text-align: center;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            padding-top: 8px;
+            border-top: 1px solid rgba(140, 98, 24, 0.22);
+            letter-spacing: 0;
+        }
+
+        /* Back of each flipped sheet */
+        .inner-back-pattern {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: rgba(88, 12, 31, 0.16);
+            text-align: center;
+        }
+
+        .inner-back-pattern span {
+            font-family: 'Rozha One', serif;
+            font-size: 2.1rem;
+            letter-spacing: 0;
+        }
+
+        /* Back Cover */
+        .back-cover-front {
+            background: linear-gradient(155deg, var(--wine-rich) 0%, var(--wine-main) 45%, var(--wine-deep) 100%);
+            border: 2px solid var(--gold-dark);
+            padding: 20px;
+            color: var(--gold-bright);
+            text-align: center;
+        }
+
+        .back-cover-inner {
+            width: 100%;
+            height: 100%;
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 4px 10px 10px 4px;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .back-cover-inner h2 {
+            font-family: 'Rozha One', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 0;
+            color: var(--gold-bright);
+        }
+
+        .back-cover-inner p {
+            font-family: 'Tiro Devanagari Marathi', serif;
+            font-size: 0.98rem;
+            line-height: 1.65;
+            letter-spacing: 0;
+            color: var(--cream-paper);
+            opacity: 0.92;
+        }
+
+        .reset-btn {
+            margin-top: 10px;
+            background: linear-gradient(135deg, #f3dc93, #c59b27);
+            color: #24040c;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s;
+        }
+
+        .reset-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Navigation Controls */
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 16px;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            background: linear-gradient(145deg, rgba(103, 20, 43, 0.96), rgba(48, 7, 17, 0.96));
+            color: var(--gold-bright);
+            border: 1px solid var(--gold-primary);
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--wine-rich);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            font-size: 0.88rem;
+            color: var(--gold-bright);
+            min-width: 85px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Footer Contact Details */
+        footer.restaurant-footer {
+            width: 100%;
+            background: linear-gradient(180deg, rgba(48, 10, 20, 0.94), #100407);
+            border-top: 1px solid rgba(212, 175, 55, 0.32);
+            padding: 15px 18px;
+            margin-top: 12px;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 22px;
+            text-align: center;
+        }
+
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--cream-paper);
+            text-decoration: none;
+            font-size: 0.86rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .contact-pill:hover {
+            background: rgba(212, 175, 55, 0.14);
+            border-color: var(--gold-primary);
+        }
+
+        .contact-pill svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--gold-primary);
+            flex-shrink: 0;
+        }
+
+        .instagram-logo {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            display: block;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 420px) {
+            .experience-header {
+                padding-top: 14px;
+            }
+            .book-wrapper {
+                height: min(68vh, 540px);
+                min-height: 480px;
+            }
+            .cover-border-inner {
+                padding: 15px 12px 12px;
+            }
+            .cover-crest {
+                width: 52px;
+                height: 52px;
+                font-size: 1.3rem;
+            }
+            .cover-title {
+                font-size: clamp(2.05rem, 10vw, 2.85rem);
+            }
+            .cover-subtitle {
+                margin-top: 10px;
+                font-size: 0.94rem;
+            }
+            .cover-motto {
+                margin-top: 10px;
+                font-size: 0.8rem;
+            }
+            .cover-detail-line {
+                font-size: 0.66rem;
+            }
+            .item-photo-wrap {
+                width: 82px;
+                height: 82px;
+                min-width: 82px;
+            }
+            .item-name {
+                font-size: 1.02rem;
+            }
+            .item-desc {
+                font-size: 0.76rem;
+            }
+            .nav-btn {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            .controls {
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="experience-header">
+        <h1 class="brand-heading">गुड रेस्टॉरंट</h1>
+        <p class="brand-subheading">चवीचा आनंद, आपुलकीची साथ</p>
+        <span class="experience-rule"><i></i><span>✦</span><i></i></span>
+    </header>
+
+    <main class="stage">
+        <div class="book-wrapper" id="bookWrapper">
+            <div class="book" id="flipbook"></div>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" id="prevBtn" disabled>
+                <span>❮</span> मागील पान
+            </button>
+            <span class="page-indicator" id="pageIndicator">मुखपृष्ठ</span>
+            <button class="nav-btn" id="nextBtn">
+                पुढील पान <span>❯</span>
+            </button>
+        </div>
+    </main>
+
+    <footer class="restaurant-footer">
+        <div class="footer-grid">
+            <div class="contact-pill">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span>पत्ता: शिवाजी चौक, मुख्य रस्ता, पुणे - ४११००५</span>
+            </div>
+
+            <a href="tel:+919822012345" class="contact-pill">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <span>+९१ ९८२२० १२३४५</span>
+            </a>
+
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                <img src="https://dehraflicks.com/wp-content/uploads/2025/09/Instagram-logo.png" alt="Instagram" class="instagram-logo">
+                <span>@good_restaurant_official</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const menuPages = [
+            {
+                category: "सुरुवातीचे पदार्थ (स्टार्टर्स)",
+                pageNumber: "पान १",
+                items: [
+                    {
+                        name: "कोथिंबीर वडी",
+                        desc: "ताजी कोथिंबीर आणि बेसनाच्या खमंग मिश्रणातून वाफवून तळलेल्या कुरकुरीत वड्या, पुदिना चटणीसोबत.",
+                        price: "₹ १४०",
+                        tag: "खास शिफारस",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=80"
+                    },
+                    {
+                        name: "मसाला पापड",
+                        desc: "भाजलेल्या उडदाच्या पापडावर बारीक चिरलेला कांदा, टोमॅटो, कोथिंबीर आणि चाट मसाल्याची पखरण.",
+                        price: "₹ ६०",
+                        tag: "चटपटीत",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=80"
+                    }
+                ]
+            },
+            {
+                category: "शाकाहारी मुख्य मेजवानी",
+                pageNumber: "पान २",
+                items: [
+                    {
+                        name: "पनीर टिक्का मसाला",
+                        desc: "तंदूरमध्ये भाजलेले मऊ पनीरचे तुकडे आणि काजू-टोमॅटोच्या मसालेदार ग्रेव्हीची उत्तम चव.",
+                        price: "₹ २६०",
+                        tag: "लोकप्रिय",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80"
+                    },
+                    {
+                        name: "भरली वांगी",
+                        desc: "दाण्याचे कूट, तीळ, खोबरे आणि काळा मसाला भरून मंद आचेवर शिजवलेली अस्सल गावरान वांगी.",
+                        price: "₹ १९०",
+                        tag: "मराठमोळी चव",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=80"
+                    }
+                ]
+            },
+            {
+                category: "गावरान विशेष",
+                pageNumber: "पान ३",
+                items: [
+                    {
+                        name: "पिठलं भाकरी ताट",
+                        desc: "लसूण आणि हिरव्या मिरचीचा झणझणीत तडका दिलेले बेसन पिठलं, गरमागरम ज्वारीची भाकरी व ठेचा.",
+                        price: "₹ १७०",
+                        tag: "अस्सल पारंपारिक",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=400&q=80"
+                    },
+                    {
+                        name: "दाल तडका",
+                        desc: "तूर आणि मूग डाळीचे घट्ट मिश्रण, ज्यावर साजूक तूप, जिरे आणि लाल मिरचीचा खमंग फोडणीचा तडका.",
+                        price: "₹ १६०",
+                        tag: "साजूक तुपात",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1546833998-877b37c2e5c6?auto=format&fit=crop&w=400&q=80"
+                    }
+                ]
+            },
+            {
+                category: "मांसाहारी विशेष (नॉन-व्हेज)",
+                pageNumber: "पान ४",
+                items: [
+                    {
+                        name: "कोल्हापुरी मटण रस्सा",
+                        desc: "पारंपारिक काळा मसाला आणि सुक्या खोबऱ्याच्या वाटणात शिजवलेले रसरशीत आणि झणझणीत मटण.",
+                        price: "₹ ३८०",
+                        tag: "गुड स्पेशल",
+                        veg: false,
+                        img: "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=400&q=80"
+                    },
+                    {
+                        name: "बटर चिकन",
+                        desc: "तंदुरी चिकनचे तुकडे मखमली टोमॅटो ग्रेव्ही, लोणी आणि क्रीममध्ये घोळवून केलेली लज्जतदार डिश.",
+                        price: "₹ ३४०",
+                        tag: "सर्वाधिक पसंतीचे",
+                        veg: false,
+                        img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=400&q=80"
+                    }
+                ]
+            },
+            {
+                category: "रोटी आणि बिर्याणी",
+                pageNumber: "पान ५",
+                items: [
+                    {
+                        name: "लसूण नान (गार्लिक नान)",
+                        desc: "बारीक चिरलेला लसूण आणि कोथिंबीर लावून तंदूरमध्ये भाजलेला मऊ व लोणी लावलेला नान.",
+                        price: "₹ ६५",
+                        tag: "गरमागरम",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=400&q=80"
+                    },
+                    {
+                        name: "चिकन दम बिर्याणी",
+                        desc: "सुवासिक बासमती तांदूळ, अस्सल खडे मसाले आणि केशराचा सुगंध असलेली पारंपारिक दम बिर्याणी.",
+                        price: "₹ २९०",
+                        tag: "रायत्यासोबत",
+                        veg: false,
+                        img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80"
+                    }
+                ]
+            },
+            {
+                category: "भाताचे प्रकार आणि थंड पेय",
+                pageNumber: "पान ६",
+                items: [
+                    {
+                        name: "व्हेज दम बिर्याणी",
+                        desc: "ताज्या भाज्या, पनीर आणि सुवासिक मसाल्यांच्या थरांनी दम देऊन शिजवलेला मसालेदार भात.",
+                        price: "₹ २४०",
+                        tag: "सुवासिक",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?auto=format&fit=crop&w=400&q=80"
+                    },
+                    {
+                        name: "कोकणी सोलकढी",
+                        desc: "ताज्या नारळाचे दूध आणि आमसूल यांपासून बनवलेले पाचक आणि थंडगार कोकणी पेय.",
+                        price: "₹ ८०",
+                        tag: "थंडगार",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80"
+                    }
+                ]
+            },
+            {
+                category: "गोड पदार्थ (मिष्टान्न)",
+                pageNumber: "पान ७",
+                items: [
+                    {
+                        name: "साजूक तुपातील पुरणपोळी",
+                        desc: "हरभरा डाळ आणि गुळाचे मऊ पुरण भरून भाजलेली लुसलुशीत पोळी, भरपूर साजूक तुपाच्या धारेसोबत.",
+                        price: "₹ १२०",
+                        tag: "पारंपारिक गोडवा",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1605197161470-5d2a9af0ac7e?auto=format&fit=crop&w=400&q=80"
+                    },
+                    {
+                        name: "उकडीचे मोदक (२ नग)",
+                        desc: "तांदळाच्या पिठाच्या मऊ पारीत ओले खोबरे, गूळ आणि वेलचीचे सारण भरून वाफवलेले मोदक.",
+                        price: "₹ ११०",
+                        tag: "खास आकर्षण",
+                        veg: true,
+                        img: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=400&q=80"
+                    }
+                ]
+            }
+        ];
+
+        const flipbook = document.getElementById('flipbook');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const bookWrapper = document.getElementById('bookWrapper');
+
+        let currentSheet = 0;
+        const sheets = [];
+
+        function buildBook() {
+            // 1. Front Cover Sheet
+            const coverSheet = document.createElement('div');
+            coverSheet.className = 'sheet';
+            coverSheet.style.zIndex = menuPages.length + 2;
+            coverSheet.innerHTML = `
+                <div class="face front cover-front">
+                    <div class="cover-border-inner">
+                        <div class="cover-topline">
+                            <span class="cover-smallcaps">आपले हार्दिक स्वागत</span>
+                            <div class="cover-crest">गुड</div>
+                        </div>
+                        <div class="cover-center">
+                            <span class="cover-flourish">❧ &nbsp; ✦ &nbsp; ❧</span>
+                            <h2 class="cover-title">गुड रेस्टॉरंट</h2>
+                            <div class="cover-subtitle">अस्सल चवीचा शाही अनुभव</div>
+                            <p class="cover-motto">“चव अशी, जी प्रत्येक भेट अविस्मरणीय करते.”</p>
+                        </div>
+                        <div class="cover-bottom">
+                            <div class="cover-detail-line"><span>⌖</span> शिवाजी चौक, मुख्य रस्ता, पुणे - ४११००५</div>
+                            <div class="cover-detail-line"><span>✆</span> +९१ ९८२२० १२३४५</div>
+                            <div class="cover-detail-line"><span>◎</span> @good_restaurant_official</div>
+                            <div class="cover-hint"><span>मेनू पाहण्यासाठी पान पलटा</span><span>✦</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="face back">
+                    <div class="inner-back-pattern">
+                        <span>गुड</span>
+                        <p style="margin-top:8px; font-size:0.9rem;">अतिथी देवो भवः</p>
+                    </div>
+                </div>
+            `;
+            flipbook.appendChild(coverSheet);
+            sheets.push(coverSheet);
+
+            // 2. Interior Menu Pages
+            menuPages.forEach((page, idx) => {
+                const sheet = document.createElement('div');
+                sheet.className = 'sheet';
+                sheet.style.zIndex = menuPages.length + 1 - idx;
+
+                const itemsHTML = page.items.map(item => `
+                    <div class="menu-item">
+                        <div class="item-photo-wrap">
+                            <img src="${item.img}" alt="${item.name}" loading="lazy">
+                        </div>
+                        <div class="item-info">
+                            <div>
+                                <div class="item-top">
+                                    <h3 class="item-name">${item.name}</h3>
+                                    <span class="diet-dot ${item.veg ? '' : 'non-veg'}" title="${item.veg ? 'शाकाहारी' : 'मांसाहारी'}"></span>
+                                </div>
+                                <p class="item-desc">${item.desc}</p>
+                            </div>
+                            <div class="item-price-row">
+                                <span class="item-tag">✦ ${item.tag}</span>
+                                <span class="item-price">${item.price}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                sheet.innerHTML = `
+                    <div class="face front page-front">
+                        <div>
+                            <div class="page-header">
+                                <span class="category-badge">${page.category}</span>
+                                <span class="page-num">${page.pageNumber}</span>
+                            </div>
+                            <div class="items-container">
+                                ${itemsHTML}
+                            </div>
+                        </div>
+                        <div class="page-footer">
+                            गुड रेस्टॉरंट • सर्व कर नियमांनुसार लागू
+                        </div>
+                    </div>
+                    <div class="face back">
+                        <div class="inner-back-pattern">
+                            <span>गुड</span>
+                            <p style="margin-top:8px; font-size:0.9rem;">स्वादिष्ट आणि शुद्ध</p>
+                        </div>
+                    </div>
+                `;
+                flipbook.appendChild(sheet);
+                sheets.push(sheet);
+            });
+
+            // 3. Back Cover Sheet
+            const backCoverSheet = document.createElement('div');
+            backCoverSheet.className = 'sheet';
+            backCoverSheet.style.zIndex = 1;
+            backCoverSheet.innerHTML = `
+                <div class="face front back-cover-front">
+                    <div class="back-cover-inner">
+                        <div class="cover-crest">गुड</div>
+                        <h2>मनःपूर्वक धन्यवाद!</h2>
+                        <p>आमच्याकडे भेट दिल्याबद्दल आभारी आहोत.<br>आपली सेवा करण्याची संधी पुन्हा द्यावी.</p>
+                        <button class="reset-btn" id="resetBookBtn">पुन्हा सुरुवातीला जा ↺</button>
+                    </div>
+                </div>
+                <div class="face back cover-front"></div>
+            `;
+            flipbook.appendChild(backCoverSheet);
+            sheets.push(backCoverSheet);
+
+            sheets.forEach((sheet, index) => {
+                sheet.addEventListener('click', (e) => {
+                    if (e.target.id === 'resetBookBtn') return;
+                    if (index === currentSheet && currentSheet < sheets.length - 1) {
+                        goNext();
+                    } else if (index === currentSheet - 1) {
+                        goPrev();
+                    }
+                });
+            });
+
+            document.getElementById('resetBookBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                resetBook();
+            });
+        }
+
+        function updateZIndices() {
+            sheets.forEach((sheet, index) => {
+                if (index < currentSheet) {
+                    sheet.classList.add('flipped');
+                    sheet.style.zIndex = index + 1;
+                } else {
+                    sheet.classList.remove('flipped');
+                    sheet.style.zIndex = sheets.length - index;
+                }
+            });
+
+            prevBtn.disabled = currentSheet === 0;
+            nextBtn.disabled = currentSheet === sheets.length - 1;
+
+            if (currentSheet === 0) {
+                pageIndicator.textContent = "मुखपृष्ठ";
+            } else if (currentSheet === sheets.length - 1) {
+                pageIndicator.textContent = "मलपृष्ठ";
+            } else {
+                pageIndicator.textContent = `पान ${currentSheet} / ${menuPages.length}`;
+            }
+        }
+
+        function goNext() {
+            if (currentSheet < sheets.length - 1) {
+                currentSheet++;
+                updateZIndices();
+            }
+        }
+
+        function goPrev() {
+            if (currentSheet > 0) {
+                currentSheet--;
+                updateZIndices();
+            }
+        }
+
+        function resetBook() {
+            currentSheet = 0;
+            updateZIndices();
+        }
+
+        prevBtn.addEventListener('click', goPrev);
+        nextBtn.addEventListener('click', goNext);
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        bookWrapper.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        bookWrapper.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 35) {
+                if (diff > 0) {
+                    goNext();
+                } else {
+                    goPrev();
+                }
+            }
+        }, { passive: true });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') goNext();
+            if (e.key === 'ArrowLeft') goPrev();
+        });
+
+        buildBook();
+        updateZIndices();
+    </script>
+</body>
+</html>
